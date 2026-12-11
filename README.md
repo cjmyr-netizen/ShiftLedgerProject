@@ -23,6 +23,6 @@
 
 ## Screenshots
 
-![Log a shift](screenshots/1-log-shift-form.png)
-![Weekly net per hour](screenshots/2-weekly-net-per-hour.png)
-![CSV export opened in a spreadsheet](screenshots/3-csv-export.png)
+![Log a shift](1-log-shift-form.png)
+![Weekly net per hour](2-weekly-net-per-hour.png)
+![CSV export opened in a spreadsheet](3-csv-export.png)

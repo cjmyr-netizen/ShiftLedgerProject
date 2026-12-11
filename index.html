@@ -68,9 +68,7 @@
 </section>
 
 <script>
-//  Saving and loading
-
-const DEFAULT_COST_PER_KM = 0.73; // CRA 2026
+const DEFAULT_COST_PER_KM = 0.73;
 
 function loadShifts() {
   const saved = localStorage.getItem("shifts");
@@ -85,9 +83,6 @@ function getCostPerKm() {
   const value = parseFloat(document.getElementById("costPerKm").value);
   return isNaN(value) ? DEFAULT_COST_PER_KM : value;
 }
-
-//Calculations
-
 
 function hoursWorked(start, end) {
   const [sh, sm] = start.split(":").map(Number);
@@ -105,10 +100,9 @@ function calculate(shift) {
   return { hours, gross, vehicleCost, net, netPerHour: net / hours };
 }
 
-
 function weekStart(dateText) {
   const date = new Date(dateText + "T00:00:00");
-  const daysSinceMonday = (date.getDay() + 6) % 7; 
+  const daysSinceMonday = (date.getDay() + 6) % 7;
   date.setDate(date.getDate() - daysSinceMonday);
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
@@ -119,10 +113,8 @@ function money(amount) {
   return "$" + amount.toFixed(2);
 }
 
-
 function showShifts() {
   const shifts = loadShifts();
-  // Newest first
   shifts.sort((a, b) => (b.date + b.start).localeCompare(a.date + a.start));
 
   let rows = "";
@@ -140,7 +132,6 @@ function showShifts() {
 }
 
 function showWeeks() {
-  
   const weeks = {};
   for (const shift of loadShifts()) {
     const key = weekStart(shift.date);
@@ -177,10 +168,8 @@ function refresh() {
   showShifts();
 }
 
-// Feature 1: loging a shift 
-
 document.getElementById("shiftForm").addEventListener("submit", function (event) {
-  event.preventDefault(); 
+  event.preventDefault();
 
   const shift = {
     id: Date.now(),
@@ -213,8 +202,6 @@ function deleteShift(id) {
   refresh();
 }
 
-// ---------- Feature 2: vehicle cost setting (the weekly table above) ----------
-
 const costBox = document.getElementById("costPerKm");
 costBox.value = localStorage.getItem("costPerKm") || DEFAULT_COST_PER_KM;
 costBox.addEventListener("change", function () {
@@ -222,11 +209,9 @@ costBox.addEventListener("change", function () {
   refresh();
 });
 
-// ---------- Feature 3: CSV export ----------
-
 document.getElementById("exportButton").addEventListener("click", function () {
   const shifts = loadShifts();
-  shifts.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)); // oldest first
+  shifts.sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 
   const lines = ["Date,Start,End,Hours,Orders,Pay,Tips,Gross,Km,Vehicle cost,Net,Net per hour"];
   let totalHours = 0, totalGross = 0, totalKm = 0, totalCost = 0;
@@ -241,7 +226,6 @@ document.getElementById("exportButton").addEventListener("click", function () {
     totalKm.toFixed(1), totalCost.toFixed(2), (totalGross - totalCost).toFixed(2), ""].join(","));
   lines.push("Vehicle cost per km used: " + getCostPerKm().toFixed(2));
 
-  // Turn the text into a file and download it
   const file = new Blob([lines.join("\n") + "\n"], { type: "text/csv" });
   const link = document.createElement("a");
   link.href = URL.createObjectURL(file);
